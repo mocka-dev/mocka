@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-sans-serif,
 p{margin:0}
 #t{font-size:16px;font-weight:500}
 #s{margin-top:6px;font-size:14px;color:var(--mute)}
+#s a{color:var(--ink);text-underline-offset:3px}
 #b{position:relative;width:120px;height:4px;margin:18px 0 0;border-radius:2px;background:var(--soft);overflow:hidden}
 #b::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:inherit;background:var(--mute);opacity:.7;animation:sl 1.8s ease-in-out infinite}
 @keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
@@ -59,7 +60,8 @@ p{margin:0}
     await new Promise(q => setTimeout(q, 1200 * (i + 1)));
   }
   $('t').textContent = say('This could not be saved', '저장하지 못했어요');
-  $('s').textContent = say('Close this tab and press the button in Mocka again.', '이 탭을 닫고 Mocka에서 다시 눌러 주세요.');
+  const a = document.createElement('a'); a.href = BACK + '#feedback'; a.textContent = say('History', '기록');
+  $('s').append(say('Please open it again from ', ''), a, say('.', '에서 다시 불러와 주세요.'));
   $('s').hidden = false;
   $('b').hidden = true;
 })();
