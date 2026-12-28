@@ -18,7 +18,7 @@ p{margin:0;padding:24px}
 /* Passes one sealed Mocka result to its sheet, waits until the sheet confirms the code, and goes straight back to Mocka.
    The result is already encrypted when it gets here. Nothing is kept in this browser. */
 (async () => {
-  const STORE = '__STORE__', BACK = 'https://claude.ai/artifact/H3pM98M4axRCTS1nqAWeP7';
+  const STORE = 'https://script.google.com/macros/s/AKfycbwF8B0ggayG68hZ0FeLyKpAf6TWMLlLTmB3G-nCmL69YwsDqilKbL2iTr1BCtDfSyo/exec', BACK = 'https://claude.ai/artifact/H3pM98M4axRCTS1nqAWeP7';
   const h = location.hash.slice(1), m = /^(r\d{6,20})\.([A-Za-z0-9]{22})\.(c1\.[\w-]{300,48000})$/.exec(h);
   history.replaceState(null, '', location.pathname + location.search);
   if (m) for (let i = 0; i < 3; i++) {
