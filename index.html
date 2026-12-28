@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Mocka</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<style>
+html,body{height:100%;margin:0}
+body{display:flex;align-items:center;justify-content:center;background:#f6f1ec;color:#4b2a17;font:600 18px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;text-align:center;word-break:keep-all}
+p{margin:0;padding:24px}
+</style>
+</head>
+<body>
+<p id="m">Mocka</p>
+<script>
+/* Passes one sealed Mocka result to its sheet, waits until the sheet confirms the code, and goes straight back to Mocka.
+   The result is already encrypted when it gets here. Nothing is kept in this browser. */
+(async () => {
+  const STORE = '__STORE__', BACK = 'https://claude.ai/artifact/H3pM98M4axRCTS1nqAWeP7';
+  const h = location.hash.slice(1), m = /^(r\d{6,20})\.([A-Za-z0-9]{22})\.(c1\.[\w-]{300,48000})$/.exec(h);
+  history.replaceState(null, '', location.pathname + location.search);
+  if (m) for (let i = 0; i < 3; i++) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
+    try {
+      const r = await fetch(STORE, { method: 'POST', body: h, signal: c.signal, credentials: 'omit' }), j = await r.json();
+      if (j && j.ok === true && j.code === m[2]) { location.replace(BACK + '#ok-' + m[1] + '-' + m[2]); return; }
+    } catch (e) {} finally { clearTimeout(t); }
+    await new Promise(q => setTimeout(q, 1200 * (i + 1)));
+  }
+  document.getElementById('m').textContent = /^ko/i.test(navigator.language || '') ? '저장하지 못했어요. 이 창을 닫고 Mocka에서 다시 눌러 주세요.' : 'This could not be saved. Close this tab and press the button in Mocka again.';
+})();
+</script>
+</body>
+</html>
